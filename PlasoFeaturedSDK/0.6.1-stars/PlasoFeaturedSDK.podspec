@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
     s.name                  = 'PlasoFeaturedSDK'
-    s.version               = '0.3.3'
+    s.version               = '0.6.1-stars'
     s.summary               = 'PlasoFeaturedSDK iOS SDK'
     s.description           = <<-DESC
     PlasoFeaturedSDK iOS SDK. Universial Plaso Features.
@@ -24,6 +24,9 @@ Pod::Spec.new do |s|
 
         ss.dependency 'PlasoFeaturedSDK/PlasoLiveMini'
         ss.dependency 'PlasoFeaturedSDK/PlasoFeatureWeb'
+        ss.dependency 'PlasoFeaturedSDK/PlasoMine'
+        ss.dependency 'PlasoFeaturedSDK/PlasoClazz'
+        ss.dependency 'PlasoFeaturedSDK/PlasoCourse'
     end
 
     s.subspec 'PlasoCommonSDK' do |ss|
@@ -38,10 +41,10 @@ Pod::Spec.new do |s|
       ss.dependency 'SDWebImage', '5.18.12'
       ss.dependency 'Masonry', '~> 1.1.0'
       ss.dependency 'SSZipArchive', '2.1.2'
-      ss.dependency 'AFNetworking', '~> 4.0.0'
+      #ss.dependency 'AFNetworking', '~> 4.0.0'
       ss.dependency 'PINCache', '~> 2.3'
-      ss.dependency 'AliyunOSSiOS', '2.11.1' 
-      ss.dependency 'Sentry'
+      #ss.dependency 'AliyunOSSiOS', '2.11.1' 
+      #ss.dependency 'Sentry'
       ss.dependency 'KakaJSON', '~> 1.1.2'
       ss.dependency 'SAMKeychain', '~> 1.5.3'
       ss.dependency "FMDB", "2.7.11"
@@ -71,11 +74,13 @@ Pod::Spec.new do |s|
 
       ss.dependency 'PlasoFeaturedSDK/PlasoCommonSDK'
       ss.dependency 'PlasoFeaturedSDK/PlasoUpimePlayerNative'
+      ss.dependency 'JXPhotoBrowser', '~> 4.1.0'
 
     end
 
     s.subspec 'PlasoLiveMini' do |ss|
       ss.vendored_frameworks   = ["PlasoLiveMini.xcframework"]
+      ss.resources = ['PlasoLiveMiniResources.bundle']
 
       ss.frameworks =  'SystemConfiguration', 'QuartzCore', 'CoreGraphics','AudioToolbox','CoreAudio', 'AVFoundation', 'OpenGLES','PDFKit','JavaScriptCore'
 
@@ -105,6 +110,42 @@ Pod::Spec.new do |s|
       ss.dependency 'PlasoFeaturedSDK/PlasoUpimePlayerNative'
       ss.dependency 'PlasoFeaturedSDK/PlasoAnnoMiniBook'
       ss.dependency 'PlasoFeaturedSDK/PlasoLiveMini'
+    end
+
+    s.subspec 'PlasoMine' do |ss|
+      ss.vendored_frameworks   = ["PlasoMine.xcframework"]
+      ss.resources = ['PlasoMineResources.bundle']
+
+      ss.frameworks =  'SystemConfiguration', 'QuartzCore', 'CoreGraphics','AudioToolbox','CoreAudio', 'AVFoundation', 'OpenGLES','PDFKit','JavaScriptCore'
+
+      ss.dependency 'PlasoFeaturedSDK/PlasoCommonSDK'
+      ss.dependency 'PlasoFeaturedSDK/PlasoUpimePlayerNative'
+      ss.dependency 'PlasoFeaturedSDK/PlasoAnnoMiniBook'
+      ss.dependency 'PlasoFeaturedSDK/PlasoLiveMini'
+    end
+
+    s.subspec 'PlasoClazz' do |ss|
+      ss.vendored_frameworks   = ["PlasoClazz.xcframework"]
+      ss.resources = ['PlasoClazzResources.bundle']
+
+      ss.frameworks =  'SystemConfiguration', 'QuartzCore', 'CoreGraphics','AudioToolbox','CoreAudio', 'AVFoundation', 'OpenGLES','PDFKit','JavaScriptCore'
+
+      ss.dependency 'PlasoFeaturedSDK/PlasoCommonSDK'
+      ss.dependency 'PlasoFeaturedSDK/PlasoUpimePlayerNative'
+      ss.dependency 'PlasoFeaturedSDK/PlasoAnnoMiniBook'
+      ss.dependency 'PlasoFeaturedSDK/PlasoLiveMini'
+    end
+
+    s.subspec 'PlasoCourse' do |ss|
+      ss.vendored_frameworks   = ["PlasoCourse.xcframework"]
+      ss.resources = ['PlasoCourseResources.bundle']
+
+      ss.frameworks =  'SystemConfiguration', 'QuartzCore', 'CoreGraphics','AudioToolbox','CoreAudio', 'AVFoundation', 'OpenGLES','PDFKit','JavaScriptCore'
+
+      ss.dependency 'PlasoFeaturedSDK/PlasoCommonSDK'
+      ss.dependency 'PlasoFeaturedSDK/PlasoUpimePlayerNative'
+      ss.dependency 'PlasoFeaturedSDK/PlasoLiveMini'
+      ss.dependency 'PlasoStyleUpime'
     end
 end
 
